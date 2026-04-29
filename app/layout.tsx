@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
+import { Toaster } from '@/components/ui/sonner'
 import './globals.css'
 
 const geistSans = Geist({
@@ -14,10 +15,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'NextStarter',
-    template: '%s | NextStarter',
+    default: 'invoice-notion',
+    template: '%s | invoice-notion',
   },
-  description: 'Next.js 15 App Router 모던 웹 스타터킷',
+  description: 'Notion 기반 견적서 공유 서비스',
 }
 
 export default function RootLayout({
@@ -30,7 +31,10 @@ export default function RootLayout({
       lang="ko"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Toaster />
+      </body>
     </html>
   )
 }

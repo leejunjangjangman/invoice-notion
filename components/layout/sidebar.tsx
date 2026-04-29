@@ -5,10 +5,7 @@ import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
 import {
   ChevronLeft,
-  LayoutDashboard,
-  Home,
-  Settings,
-  BarChart3,
+  FileText,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -17,10 +14,7 @@ import { useIsMobile } from '@/hooks/use-media-query'
 import type { SidebarItem } from '@/types'
 
 const SIDEBAR_ITEMS: SidebarItem[] = [
-  { label: '홈', href: '/', icon: Home },
-  { label: '대시보드', href: '/dashboard', icon: LayoutDashboard },
-  { label: '분석', href: '/analytics', icon: BarChart3 },
-  { label: '설정', href: '/settings', icon: Settings },
+  { label: '견적서 목록', href: '/dashboard', icon: FileText },
 ]
 
 export function Sidebar() {

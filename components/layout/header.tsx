@@ -4,9 +4,7 @@ import { MobileMenu } from '@/components/layout/mobile-menu'
 import type { NavItem } from '@/types'
 
 const NAV_ITEMS: NavItem[] = [
-  { label: '홈', href: '/' },
-  { label: '대시보드', href: '/dashboard' },
-  { label: '문서', href: '/docs' },
+  { label: '견적서 목록', href: '/dashboard' },
 ]
 
 export function Header() {
@@ -18,14 +16,14 @@ export function Header() {
           <div className="flex items-center gap-3">
             <HamburgerButton />
             <Link
-              href="/"
+              href="/dashboard"
               className="flex items-center gap-2 text-lg font-bold text-foreground"
-              aria-label="홈으로 이동"
+              aria-label="대시보드로 이동"
             >
               <span className="inline-flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-black">
-                N
+                I
               </span>
-              <span className="hidden sm:inline">NextStarter</span>
+              <span className="hidden sm:inline">invoice-notion</span>
             </Link>
           </div>
 
@@ -38,7 +36,6 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                prefetch={item.href !== '/docs'}
                 className="rounded-md px-3 py-1.5 text-sm font-medium text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
               >
                 {item.label}
@@ -47,14 +44,7 @@ export function Header() {
           </nav>
 
           {/* 오른쪽: 액션 */}
-          <div className="flex items-center gap-2">
-            <Link
-              href="/dashboard"
-              className="hidden sm:inline-flex h-8 items-center rounded-lg bg-primary px-3 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
-            >
-              시작하기
-            </Link>
-          </div>
+          {/* TODO: 로그아웃 버튼 구현 (F010) */}
         </div>
       </header>
       {/* 모바일 메뉴는 헤더 밖에 렌더링 */}
